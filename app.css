@@ -1,0 +1,110 @@
+body {
+    background:
+        linear-gradient(0.25turn, rgba(209, 236, 255, 0.35), rgba(18, 84, 143, 0.25), rgba(209, 236, 255, 0.35), rgba(18, 84, 143, 0.25), rgba(209, 236, 255, 0.35)),
+        url('https://txtrs.ru/textures/paper/paper-2.jpg');
+    font-size: 25px;
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+
+button {
+    background-color: rgb(240, 240, 255);
+    border: 1px solid grey;
+    border-radius: 1em;
+    margin: 10px;
+    padding: 10px;
+    outline: 1px solid transparent;
+    transition:
+        outline 0.1s ease,
+        transform 0.1s ease,
+        background-color 0.1s ease;
+}
+
+button:hover {
+    background-color: rgb(199, 215, 250);
+    outline: 2px solid rgb(112, 116, 126);
+    cursor: pointer;
+    margin: 10px 10px 5px 10px;
+    text-rendering: geometricPrecision;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 5px grey;
+}
+
+h2,
+h3 {
+    font-size: 1em;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+}
+
+label {
+    font-size: 0.75em;
+}
+
+p {
+    font-size: 0.75em;
+}
+
+#counterTasks {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 10px;
+    /* padding: 15px; */
+}
+
+.itemsList {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: normal;
+    align-content: normal;
+}
+
+.itemCard {
+    background-color: rgb(231, 244, 255);
+    border: 1px solid grey;
+    border-radius: 1em;
+    padding: 1em;
+    margin: 10px;
+    width: 100%;
+}
+
+.completed {
+    text-decoration: line-through;
+}
+
+.counterItem {
+    padding: 0px 10px;
+}
+
+.itemCard:hover {
+    background-color: rgb(231, 244, 255);
+    border: 2px solid rgb(74, 75, 88);
+    margin: 9px;
+}
+
+#navBar {
+    display: flex;
+    flex-direction: row;
+}
+
+#addForm {
+    background-color: rgb(231, 244, 255);
+    border: 1px solid black;
+    border-radius: 1em;
+    height: 500px;
+    margin: 0 auto;
+    padding: 1em;
+    width: 30%;
+}
+
+#logo {
+    margin: 5px 10px 5px 10px;
+    text-align: center;
+}
