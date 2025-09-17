@@ -41,12 +41,38 @@ h3 {
     text-align: center;
 }
 
-label {
+#title {
+    border: 1px solid grey;
+    border-radius: 0.5em;
+    box-sizing: border-box;
+    display: block;
     font-size: 0.75em;
+    margin-bottom: 0.5rem;
+    padding: 12px 15px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    font-size: 0.75em;
+    text-align: center;
+    padding: 0 0 5px 0;
 }
 
 p {
     font-size: 0.75em;
+}
+
+textarea {
+    border: 1px solid grey;
+    border-radius: 0.5em;
+    box-sizing: border-box;
+    display: block;
+    font-size: 0.75em;
+    max-height: 100%;
+    padding: 12px 15px;
+    resize: none;
+    width: 100%;
 }
 
 #counterTasks {
@@ -54,7 +80,6 @@ p {
     flex-direction: row;
     flex-wrap: wrap;
     margin: 10px;
-    /* padding: 15px; */
 }
 
 .itemsList {
@@ -98,13 +123,18 @@ p {
     background-color: rgb(231, 244, 255);
     border: 1px solid black;
     border-radius: 1em;
-    height: 500px;
+    box-sizing: border-box;
+    height: 440px;
     margin: 0 auto;
-    padding: 1em;
+    padding: 15px 26px 15px 25px;
     width: 30%;
 }
 
 #logo {
     margin: 5px 10px 5px 10px;
+    text-align: center;
+}
+
+::-webkit-input-placeholder {
     text-align: center;
 }

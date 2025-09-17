@@ -52,32 +52,36 @@ function showToDoList(list = toDoList) {
         const deleteButton = document.createElement('button');
         deleteButton.innerText = 'Удалить';
 
-        deleteButton.addEventListener('click', () => {
-            toDoList = toDoList.filter(task => task.id !== item.id);
-            itemCard.appendChild(document.createElement('input'));
-            saveList();
-            showCounterTasks()
-            showToDoList();
-        })
+        if (deleteButton) {
+            deleteButton.addEventListener('click', () => {
+                toDoList = toDoList.filter(task => task.id !== item.id);
+                itemCard.appendChild(document.createElement('input'));
+                saveList();
+                showCounterTasks()
+                showToDoList();
+            })
+        }
 
         const ckeckBoxCompleted = document.createElement('input');
         ckeckBoxCompleted.type = 'checkbox';
 
-        ckeckBoxCompleted.addEventListener('change', (event) => {
-            if (event.target.checked) {
-                itemCard.classList.add('completed');
-                item.completed = true;
-                saveList();
-                checkerToDoList();
-                showCounterTasks()
-            } else {
-                itemCard.classList.remove('completed');
-                item.completed = false;
-                saveList();
-                checkerToDoList();
-                showCounterTasks()
-            }
-        })
+        if (ckeckBoxCompleted) {
+            ckeckBoxCompleted.addEventListener('change', (event) => {
+                if (event.target.checked) {
+                    itemCard.classList.add('completed');
+                    item.completed = true;
+                    saveList();
+                    checkerToDoList();
+                    showCounterTasks()
+                } else {
+                    itemCard.classList.remove('completed');
+                    item.completed = false;
+                    saveList();
+                    checkerToDoList();
+                    showCounterTasks()
+                }
+            })
+        }
 
         if (item.completed) {
             ckeckBoxCompleted.checked = true;
@@ -85,61 +89,64 @@ function showToDoList(list = toDoList) {
             ckeckBoxCompleted.checked = false;
         }
 
-        itemCard.addEventListener('dblclick', () => {
-            if (!item.editor) {
-                itemTitle.remove();
-                itemDescription.remove();
-                item.editor = true;
+        if (itemCard) {
+            itemCard.addEventListener('dblclick', () => {
+                if (!item.editor) {
+                    itemTitle.remove();
+                    itemDescription.remove();
+                    item.editor = true;
 
-                const addForm = document.createElement('form');
-                addForm.setAttribute('id', 'addForm');
-                mainContainer.appendChild(addForm);
-                itemCard.prepend(addForm);
+                    const addForm = document.createElement('form');
+                    addForm.setAttribute('id', 'addForm');
+                    mainContainer.appendChild(addForm);
+                    itemCard.prepend(addForm);
 
-                const inputEditDescription = document.createElement('textarea');
-                inputEditDescription.value = item.description;
-                inputEditDescription.setAttribute('placeholder', 'Опишите задачу');
-                inputEditDescription.setAttribute('name', 'description');
+                    const inputEditDescription = document.createElement('textarea');
+                    inputEditDescription.value = item.description;
+                    inputEditDescription.setAttribute('placeholder', 'Опишите задачу');
+                    inputEditDescription.setAttribute('name', 'description');
 
-                addForm.prepend(inputEditDescription);
+                    addForm.prepend(inputEditDescription);
 
-                const inputEditTitle = document.createElement('input');
-                inputEditTitle.setAttribute('type', 'text');
-                inputEditTitle.setAttribute('id', 'title');
-                inputEditTitle.setAttribute('name', 'title');
-                inputEditTitle.setAttribute('value', item.title);
-                inputEditTitle.setAttribute('placeholder', 'Укажите наименование задачи');
-                addForm.prepend(inputEditTitle);
+                    const inputEditTitle = document.createElement('input');
+                    inputEditTitle.setAttribute('type', 'text');
+                    inputEditTitle.setAttribute('id', 'title');
+                    inputEditTitle.setAttribute('name', 'title');
+                    inputEditTitle.setAttribute('value', item.title);
+                    inputEditTitle.setAttribute('placeholder', 'Укажите наименование задачи');
+                    addForm.prepend(inputEditTitle);
 
-                const buttonSubmit = document.createElement('button');
-                buttonSubmit.textContent = 'Изменить задачу';
-                addForm.appendChild(buttonSubmit);
+                    const buttonSubmit = document.createElement('button');
+                    buttonSubmit.textContent = 'Изменить задачу';
+                    addForm.appendChild(buttonSubmit);
 
-                addForm.addEventListener("submit", function (event) {
-                    event.preventDefault();
-                    title = new FormData(event.target).get('title')
-                    description = new FormData(event.target).get('description')
+                    addForm.addEventListener("submit", function (event) {
+                        event.preventDefault();
+                        title = new FormData(event.target).get('title')
+                        description = new FormData(event.target).get('description')
 
-                    if (title.length && description.length) {
-                        item.editor = false;
-                        item.title = title;
-                        item.description = description;
-                        saveList();
-                        removeAll();
-                        showCounterTasks();
-                        showToDoList();
-                    } else {
-                        alert('Все поля должны быть заполнены');
+                        if (title.length && description.length) {
+                            item.editor = false;
+                            item.title = title;
+                            item.description = description;
+                            saveList();
+                            removeAll();
+                            showCounterTasks();
+                            showToDoList();
+                        } else {
+                            alert('Все поля должны быть заполнены');
+                        }
+                    })
+
+                    const buttonBack = document.createElement('button');
+                    buttonBack.textContent = 'Отменить редактирование';
+                    addForm.appendChild(buttonBack);
+                    if (buttonBack) {
+                        buttonBack.addEventListener("click", () => showToDoList(toDoList))
                     }
-                })
-
-                const buttonBack = document.createElement('button');
-                buttonBack.textContent = 'Отменить редактирование';
-                addForm.appendChild(buttonBack);
-
-                buttonBack.addEventListener("click", () => showToDoList(toDoList))
-            }
-        })
+                }
+            })
+        }
 
         itemCard.appendChild(itemTitle);
         itemCard.appendChild(itemDescription);
@@ -214,6 +221,7 @@ function showAddForm() {
     const inputDescription = document.createElement('textarea');
     inputDescription.setAttribute('id', 'description');
     inputDescription.setAttribute('name', 'description');
+    inputDescription.rows = '10';
     addForm.appendChild(inputDescription);
 
     const buttonSubmit = document.createElement('button');
@@ -321,9 +329,3 @@ if (buttonShowCompletedItems) {
 if (buttonClearCompletedItems) {
     buttonClearCompletedItems.addEventListener('click', () => clearCompletedItems(toDoList))
 }
-
-
-
-
-
-
